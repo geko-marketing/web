@@ -3,6 +3,14 @@
 
 Options -Indexes
 
+# Página de error con la marca (en vez de la genérica del hosting)
+ErrorDocument 404 /404.html
+
+# Cabecera de seguridad. HSTS no se pone de momento (1-dic): el navegador lo recuerda y no se deshace al momento.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
